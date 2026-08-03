@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de resultados · Flujos de trabajo con IA — Cube</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141422;--bg:#f7f6fb;--surface:#fff;--line:#e6e5ef;--muted:#63636f;--faint:#9a9aa8;
+    --acc:#4a3fc4;--acc-soft:#ecebfb;--acc-ink:#332a9c;
+    --ok:#0f9d8c;--ok-soft:#e2f5f1;--warn:#d9760b;--warn-soft:#fbeede;--no:#b0344b;--no-soft:#fbe9ec;
+    --sans:'Inter',system-ui,sans-serif;--disp:'Space Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:#1c1c28;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .doc{max-width:920px;margin:0 auto;padding:0 30px 70px}
+  header{padding:44px 0 26px;border-bottom:2px solid var(--ink);margin-bottom:32px}
+  .eye{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:11px}
+  h1{font-family:var(--disp);font-size:33px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  header p{color:var(--muted);font-size:15px;margin-top:10px;max-width:680px}
+  section{margin-top:40px}
+  h2{font-family:var(--disp);font-size:20px;font-weight:600;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
+  h2 .n{font-size:13px;color:var(--acc);font-weight:600;font-family:var(--sans)}
+  p.lead{color:var(--muted);font-size:14.5px;margin-bottom:18px;max-width:760px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px}
+  .kpi .v{font-family:var(--disp);font-size:30px;font-weight:600;color:var(--acc-ink);line-height:1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.35}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h3{font-family:var(--disp);font-size:14px;font-weight:600;margin-bottom:12px;color:var(--ink)}
+
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}
+  .bar .nm{width:92px;flex:none;font-weight:500}
+  .bar .track{flex:1;background:#f0eff7;border-radius:6px;height:18px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;background:var(--acc)}
+  .bar .fill.a{background:var(--acc)} .bar .fill.b{background:#6a5fd0} .bar .fill.c{background:#8f88db}
+  .bar .ct{width:20px;flex:none;text-align:right;font-weight:600;color:var(--muted)}
+
+  .split{display:flex;gap:8px;margin-top:4px}
+  .seg{border-radius:9px;padding:12px 12px;text-align:center;flex:1}
+  .seg .sv{font-family:var(--disp);font-size:24px;font-weight:600;line-height:1}
+  .seg .sl{font-size:11.5px;margin-top:5px;line-height:1.3}
+  .seg.ok{background:var(--ok-soft);color:#0a5f54} .seg.warn{background:var(--warn-soft);color:#8a4d0a} .seg.no{background:var(--no-soft);color:#8f2338}
+  .seg.p1{background:var(--acc-soft);color:var(--acc-ink)} .seg.p2{background:#eef1f6;color:#4a5568} .seg.p3{background:#f3f0ea;color:#7a5a2a}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  thead th{background:#f0eff7;text-align:left;padding:9px 10px;font-weight:600;color:var(--acc-ink);border-bottom:2px solid var(--line);font-size:11.5px}
+  tbody td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:#fafaff}
+  .pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .p-ok{background:var(--ok-soft);color:#0a5f54} .p-part{background:var(--warn-soft);color:#8a4d0a} .p-no{background:var(--no-soft);color:#8f2338}
+  .p-paid{background:var(--acc-soft);color:var(--acc-ink)} .p-free{background:#eef1f6;color:#4a5568} .p-lent{background:#f3f0ea;color:#7a5a2a} .sd{color:var(--faint)}
+  b.nm{color:var(--ink)}
+
+  ul.find{list-style:none;display:flex;flex-direction:column;gap:11px}
+  ul.find li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:13px 16px;font-size:13.5px}
+  ul.find li b{color:var(--acc-ink)}
+  .note{background:#fbfbfe;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.55}
+  .foot{margin-top:42px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
+  @media print{body{background:#fff}.kpi,.card,ul.find li,table{break-inside:avoid}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <div class="eye">Cube Ventures · Superpoderes IA</div>
+    <h1>Informe de resultados: el uso de IA en el equipo</h1>
+    <p>Radiografía de cómo trabaja hoy el equipo con inteligencia artificial, a partir de los 11 flujos de trabajo levantados en entrevistas: qué plataformas usa cada quien, cuánto las usa, quién las tiene conectadas y cómo las paga.</p>
+  </header>
+
+  <section>
+    <h2><span class="n">1.</span> Los números de un vistazo</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="v">11</div><div class="l">flujos de trabajo analizados</div></div>
+      <div class="kpi"><div class="v">2</div><div class="l">personas con IA conectada a su operación</div></div>
+      <div class="kpi"><div class="v">8+8</div><div class="l">usan ChatGPT y Claude (los dos líderes)</div></div>
+      <div class="kpi"><div class="v">0</div><div class="l">licencias corporativas: todo es personal</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2.</span> Qué plataformas se usan</h2>
+    <p class="lead">Conteo de cuántas de las 11 personas usan cada herramienta. Dos asistentes dominan de forma pareja; el resto son usos puntuales de una sola persona.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Asistentes de IA</h3>
+        <div class="bar"><span class="nm">ChatGPT</span><div class="track"><div class="fill a" style="width:100%"></div></div><span class="ct">8</span></div>
+        <div class="bar"><span class="nm">Claude</span><div class="track"><div class="fill a" style="width:100%"></div></div><span class="ct">8</span></div>
+        <div class="bar"><span class="nm">Read.ai</span><div class="track"><div class="fill b" style="width:37%"></div></div><span class="ct">3</span></div>
+        <div class="bar"><span class="nm">NotebookLM</span><div class="track"><div class="fill b" style="width:25%"></div></div><span class="ct">2</span></div>
+        <div class="bar"><span class="nm">Gemini</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+        <div class="bar"><span class="nm">Perplexity</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+      </div>
+      <div class="card">
+        <h3>Apoyo puntual (1 persona c/u)</h3>
+        <div class="bar"><span class="nm">DeepL</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+        <div class="bar"><span class="nm">Grammarly</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+        <div class="bar"><span class="nm">Ariel</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+        <div class="bar"><span class="nm">Magnifik</span><div class="track"><div class="fill c" style="width:12.5%"></div></div><span class="ct">1</span></div>
+        <p style="font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.5">En el ecosistema también aparecen herramientas no-IA que el sistema deberá conectar: Clay, Skylead, HubSpot, ClickUp, Docsend, Pandadoc, Google Workspace, Illustrator y WIX.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">3.</span> Conexión y forma de pago</h2>
+    <p class="lead">Dos indicadores del nivel de madurez: cuántos tienen su IA conectada a su operación (no solo copiar y pegar), y cómo se paga la herramienta.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>¿La IA está conectada a su trabajo?</h3>
+        <div class="split">
+          <div class="seg ok"><div class="sv">2</div><div class="sl">Conectada<br>(Daniela, Roberto)</div></div>
+          <div class="seg warn"><div class="sv">3</div><div class="sl">Parcial<br>(Liliana, Santiago, Zindy)</div></div>
+          <div class="seg no"><div class="sv">6</div><div class="sl">Sin conectar<br>(el resto)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>¿Cómo se paga?</h3>
+        <div class="split">
+          <div class="seg p1"><div class="sv">5</div><div class="sl">Del bolsillo<br>personal</div></div>
+          <div class="seg p2"><div class="sv">2</div><div class="sl">Plan<br>gratuito</div></div>
+          <div class="seg p3"><div class="sv">1</div><div class="sl">Licencia<br>prestada</div></div>
+          <div class="seg" style="background:#f4f4f8;color:#9a9aa8"><div class="sv">3</div><div class="sl">Sin<br>dato</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4.</span> Detalle por persona</h2>
+    <p class="lead">Los 11 flujos, con sus plataformas, forma de pago, estado de conexión, intensidad de uso (donde se registró) y para qué usan la IA. "s/d" = sin dato en la entrevista.</p>
+    <table>
+      <thead>
+        <tr><th>Persona</th><th>Rol</th><th>Plataformas</th><th>Pago</th><th>Conexión</th><th>Uso</th><th>Para qué</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b class="nm">Camila</b></td><td>Contadora</td><td>ChatGPT</td><td><span class="pill p-free">Gratis</span></td><td><span class="pill p-no">No</span></td><td>6/10</td><td>Consultas normativas</td></tr>
+        <tr><td><b class="nm">Daniel</b></td><td>Analista legal</td><td>ChatGPT, Perplexity, NotebookLM</td><td><span class="pill p-paid">Personal</span></td><td><span class="pill p-no">No</span></td><td>8/10</td><td>Redacción de contratos, investigación</td></tr>
+        <tr><td><b class="nm">David</b></td><td>Comercial</td><td>Claude, ChatGPT (+Clay, Skylead)</td><td><span class="pill p-paid">Personal</span></td><td><span class="pill p-no">No</span></td><td class="sd">s/d</td><td>Prospección, copy, propuestas</td></tr>
+        <tr><td><b class="nm">Liliana</b></td><td>Dir. de impacto</td><td>ChatGPT, Read.ai</td><td class="sd">s/d</td><td><span class="pill p-part">Parcial</span></td><td class="sd">s/d</td><td>Consecución, correos, modelo financiero</td></tr>
+        <tr><td><b class="nm">Manuel</b></td><td>Dir. de diseño</td><td>Claude, Magnifik</td><td><span class="pill p-paid">Personal</span></td><td><span class="pill p-no">No</span></td><td class="sd">s/d</td><td>Campañas y copy (no gráficos)</td></tr>
+        <tr><td><b class="nm">Natalia</b></td><td>Practicante legal</td><td>Claude, ChatGPT, NotebookLM</td><td><span class="pill p-free">Gratis</span></td><td><span class="pill p-no">No</span></td><td>bajo · autocrítica</td><td>Redacción legal, investigación</td></tr>
+        <tr><td><b class="nm">Santiago</b></td><td>Gerencia / ventas</td><td>ChatGPT, Claude, Read.ai</td><td class="sd">s/d</td><td><span class="pill p-part">Parcial</span></td><td class="sd">s/d</td><td>Ventas, seguimiento, modelos, junta</td></tr>
+        <tr><td><b class="nm">Simón</b></td><td>Analista de datos</td><td>Gemini (prestado), Claude, ChatGPT</td><td><span class="pill p-lent">Prestado</span></td><td><span class="pill p-no">No</span></td><td class="sd">s/d</td><td>Notas, citas, propuestas</td></tr>
+        <tr><td><b class="nm">Zindy</b></td><td>Legal y operaciones</td><td>ChatGPT, Claude, Read.ai, DeepL, Grammarly, Ariel</td><td><span class="pill p-paid">Personal</span></td><td><span class="pill p-part">Parcial</span></td><td>alto</td><td>Contratos, due diligence, operaciones</td></tr>
+        <tr><td><b class="nm">Daniela</b></td><td>Tech · lidera la iniciativa</td><td>Claude, Lovable (+Attio, Supabase, Resend)</td><td><span class="pill p-paid">Personal</span></td><td><span class="pill p-ok">Conectada</span></td><td>alto · construye</td><td>Plataformas en producción</td></tr>
+        <tr><td><b class="nm">Roberto</b></td><td class="sd">s/d (opera varias entidades)</td><td>Claude, ClickUp</td><td class="sd">s/d</td><td><span class="pill p-ok">Conectada</span></td><td class="sd">s/d</td><td>Triage de mensajes multicanal → tareas</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">5.</span> Los hallazgos que importan</h2>
+    <ul class="find">
+      <li><b>Adopción alta, integración baja.</b> Las 11 personas usan IA, pero para 6 de ellas es trabajo de escritorio: preguntar, copiar, pegar. Solo Daniela y Roberto la tienen enlazada a su operación real. El problema no es adoptar IA — es que trabaja aislada.</li>
+      <li><b>Dos asistentes, ninguna licencia corporativa.</b> ChatGPT y Claude empatan como líderes (8 personas cada uno), pero no hay una sola cuenta de la firma: 5 pagan de su bolsillo, 2 usan planes gratuitos que se quedan cortos y 1 usa una licencia prestada de un empleo anterior.</li>
+      <li><b>Información sensible en cuentas personales.</b> Contratos, due diligence y datos financieros pasan por cuentas privadas. El caso más marcado: un ChatGPT personal entrenado con 80 000 tokens de conocimiento de la firma — valioso, pero fuera de todo control corporativo.</li>
+      <li><b>Las mismas necesidades se repiten sin coordinación.</b> Convertir reuniones en tareas lo automatiza Liliana (Read.ai + ChatGPT), lo hacen a medias Santiago y Zindy, y Simón toma notas a mano. Prospección, redacción y verificación de documentos, y reportes aparecen una y otra vez. Cada quien reinventa lo que otro ya resolvió.</li>
+      <li><b>La desconfianza está cuantificada.</b> En lo legal, la percepción es que la IA "se equivoca 6,5 de cada 10" en un documento y que hay que revisarla párrafo por párrafo; se agotan los tokens y olvida instrucciones. Es exactamente el problema que la memoria y los skills probados vienen a resolver.</li>
+      <li><b>Ya hay pruebas de que el destino es alcanzable.</b> Dentro del propio equipo existe un sistema que captura mensajes de varios canales, los convierte en tareas con Claude y los enruta por entidad, corriendo solo en la nube. No hay que inventar el futuro: hay que generalizarlo.</li>
+    </ul>
+  </section>
+
+  <div class="note"><b>Sobre los datos.</b> Las cifras provienen de las 11 entrevistas de flujo de trabajo. Donde la entrevista no registró un dato (forma de pago, intensidad de uso o conexión de algunas personas), aparece marcado como "s/d" en lugar de estimarse. La intensidad de uso solo se cuantificó para 5 de las 11 personas; el resto queda sin dato a propósito. Zindy figura aquí como uno de los flujos entrevistados y su dato es parte del diagnóstico; si se prefiere una versión del informe alineada con los documentos de visión (donde su rol de gobernanza aún no se asigna), puede generarse sin su fila.</div>
+
+  <div class="foot"><b>Cube Ventures · Superpoderes IA.</b> Informe de resultados de los flujos de trabajo con IA del equipo · 11 flujos analizados. Acompaña al documento ejecutivo, los diagramas del orquestador y el plan de acción. Responsable de la iniciativa: Daniela (Área Tech).</div>
+</div>
+</body>
+</html>
